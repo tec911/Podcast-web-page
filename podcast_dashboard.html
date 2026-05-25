@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <!-- The <head> is like the backstage area. Users don't see this, 
+         but it tells the browser how to set up the page (title, fonts, styles). -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#2 the New #1 | Podcast Dashboard</title>
+    
+    <!-- We are using 'Tailwind CSS'. Imagine it's a huge bucket of LEGO bricks 
+         for design; instead of building everything from scratch, we just pick 
+         the pre-made bricks we want to make the site look cool. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Here we import a font that looks like old-school computer code. */
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+        body { font-family: 'JetBrains Mono', monospace; }
+        
+        /* This sets the page background to a very dark gray/black. */
+        .diagnostic-bg { background-color: #0a0a0a; }
+        
+        /* This is a 'CSS class'. It's like a shortcut command. If we add 
+           'gold-panel' to an element, the browser knows exactly which colors to use. */
+        .gold-panel { background: #fcd34d; border: 1px solid #d97706; }
+    </style>
+</head>
+
+<body class="diagnostic-bg text-gray-300 min-h-screen">
+
+    <!-- This is the 'Navigation Bar'. It stays at the very top of your site. -->
+    <nav class="p-6 border-b border-gray-800 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-white tracking-widest uppercase">#2 the New #1</h1>
+    </nav>
+
+    <!-- <main> is where all the main stuff (your podcast list) goes. -->
+    <main class="max-w-3xl mx-auto p-6">
+        
+        <!-- A fancy header section with a green stripe to look like a status bar. -->
+        <header class="border-l-4 border-green-500 pl-4 mb-8">
+            <h2 class="text-3xl text-white uppercase tracking-tighter">Podcast Logs</h2>
+            <p class="text-gray-500 text-xs mt-2 uppercase">External protocol: Stream_Launch_Active</p>
+        </header>
+
+        <!-- This empty <div> is our 'container'. It's an empty box waiting for 
+             the computer to fill it with podcast links using JavaScript. -->
+        <div id="episode-list" class="space-y-2"></div>
+    </main>
+
+    <script>
+        /* This is a JavaScript 'Array'. It's basically a list where we store 
+           all the info about our episodes so we can reuse it easily. */
+        const podcasts = [
+            { title: "The Number Two Secret", url: "https://youtu.be/eUmR5EU6yhc" },
+            { title: "Visceral Foundation of Clarity", url: "https://youtu.be/bRmXiWWS8uw" }
+        ];
+
+        /* Here we are 'grabbing' the empty box from the HTML so we can put our
+           data into it. It's like asking the computer to 'find the basket'. */
+        const list = document.getElementById('episode-list');
+        
+        /* This is a 'forEach loop'. It's like telling the computer: 
+           "Hey, look at every single podcast in our list, one by one." */
+        podcasts.forEach(pod => {
+            /* Now, for each podcast, we write a little snippet of HTML code.
+               The '${pod.title}' part is where we drop in the specific title 
+               from our list. It builds a new box on the screen automatically! */
+            list.innerHTML += `
+                <div class="gold-panel p-4 flex justify-between items-center transition-colors">
+                    <div>
+                        <h3 class="text-black text-sm font-bold uppercase">${pod.title}</h3>
+                        <p class="text-[10px] text-yellow-900 mt-1 uppercase tracking-widest font-bold">Status: Ready</p>
+                    </div>
+                    <!-- This button is actually a link (<a> tag). We styled it 
+                         to be a circle (rounded-full) with colors to look like a button. -->
+                    <a href="${pod.url}" target="_blank" class="rounded-full px-6 py-2 bg-white border border-black text-black text-[10px] hover:bg-black hover:text-white transition-all uppercase font-bold tracking-widest">
+                        Launch
+                    </a>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
